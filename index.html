@@ -933,8 +933,25 @@
             </a>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+          <!-- Interactive Phase Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-7">
+            <button onclick="filterGombeGallery('all', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian-950 shadow-neon-sm transition">
+              All Highlights (15)
+            </button>
+            <button onclick="filterGombeGallery('lab', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              Days 1–2 &bull; CCTV &amp; Cabling
+            </button>
+            <button onclick="filterGombeGallery('smarthome', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              Day 3 &bull; Smart Home &amp; NVR
+            </button>
+            <button onclick="filterGombeGallery('graduation', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-amber-400/50 transition">
+              Closing Ceremony &bull; Certificates &amp; Starter Kits
+            </button>
+          </div>
+
+          <div id="gombeGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Day 1 & Day 2 -->
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
                 <img src="assets/gombe_training/gombe_01_poe_switch_demo.jpg" alt="PoE Switch & IP CCTV Hardware Demonstration at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
@@ -944,17 +961,17 @@
               </div>
             </div>
 
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
-                <img src="assets/gombe_training/gombe_02_cctv_hardware_lab.jpg" alt="BaytLogic Engineers Conducting Live CCTV Cabling Lab in Gombe" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="assets/gombe_training/baytlogic_team.jpg" alt="BaytLogic Engineers Conducting Live CCTV Cabling Lab in Gombe" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <div class="p-4">
                 <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Day 1 &bull; Live Engineering Demo</p>
-                <p class="text-sm font-semibold text-white mt-1">Guided Termination &amp; Power Diagnostics</p>
+                <p class="text-sm font-semibold text-white mt-1">BaytLogic Team Guided Termination &amp; Diagnostics</p>
               </div>
             </div>
 
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
                 <img src="assets/gombe_training/gombe_03_interactive_lecture.jpg" alt="Interactive CCTV & Smart Home Classroom Session at GSU" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
@@ -964,7 +981,7 @@
               </div>
             </div>
 
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
                 <img src="assets/gombe_training/gombe_04_lan_tester_practical.jpg" alt="Trainees Verifying EIA/TIA-568B Cat6 Cables with LAN Cable Tester" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
@@ -974,7 +991,7 @@
               </div>
             </div>
 
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
                 <img src="assets/gombe_training/gombe_05_female_inclusion_lab.jpg" alt="Inclusive Hands-On Technical Training at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
@@ -984,13 +1001,168 @@
               </div>
             </div>
 
-            <div class="group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
               <div class="aspect-[3/2] overflow-hidden">
                 <img src="assets/gombe_training/gombe_06_crimping_workshop.jpg" alt="Participant Crimping RJ45 Connectors During Practical Assessment" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <div class="p-4">
                 <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Day 2 &bull; Field Mastery</p>
                 <p class="text-sm font-semibold text-white mt-1">RJ45 Crimping &amp; Structured Cabling Workshop</p>
+              </div>
+            </div>
+
+            <!-- Day 3 & Smart Home -->
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_07_smart_home_ptz_demo.jpg" alt="Smart Home Automation & Wi-Fi PTZ Camera Live Demonstration" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Day 3 &bull; Smart Home Automation</p>
+                <p class="text-sm font-semibold text-white mt-1">Smart Wi-Fi PTZ Camera &amp; IoT Device Integration</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_08_nvr_system_setup.jpg" alt="Commercial NVR Configuration & Live Monitoring Practical" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Day 3 &bull; Systems Deployment</p>
+                <p class="text-sm font-semibold text-white mt-1">Commercial NVR Setup &amp; Remote Viewing Configuration</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_09_closing_high_table.jpg" alt="Dr. Rasheed DVC GSU, Dr. Abubakar Sadiq Usman, and Dr. Ali at the Closing Ceremony" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Closing Ceremony &bull; Keynote Address</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Rasheed (DVC, GSU) &amp; Institutional Dignitaries</p>
+              </div>
+            </div>
+
+            <!-- Graduation Ceremony, Certificates & Starter Tool Kits -->
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_10_dvc_certificate_award_1.jpg" alt="Dr. Rasheed DVC GSU Presenting Certificate of Completion to Graduate" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Graduation &bull; Certificate Award</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Rasheed (DVC, GSU) Presenting Official Certificates</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_11_dvc_certificate_award_2.jpg" alt="Female Graduate Receiving Official BaytLogic Certificate from Dr. Rasheed DVC GSU" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Graduation &bull; Women in Tech</p>
+                <p class="text-sm font-semibold text-white mt-1">Empowering Female Technicians with Verified Credentials</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_12_starter_kit_presentation.jpg" alt="Dr. Ibrahim Kwami of Hybrid Care Foundation Presenting Starter Tool Kit" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Empowerment &bull; Starter Tool Kits</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Ibrahim Kwami (Hybrid Care) Awarding Starter Kit</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_13_starter_kit_pack.jpg" alt="Official Branded BaytLogic & Hamjik Care Technician Starter Tool Kit" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Take-Home Field Equipment</p>
+                <p class="text-sm font-semibold text-white mt-1">Branded CCTV &amp; Smart Home Technician Starter Kits</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_14_graduates_with_kits.jpg" alt="Graduates Displaying Certificates and Starter Tool Kits at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Job-Ready Graduates</p>
+                <p class="text-sm font-semibold text-white mt-1">Certified Alumni Equipped with Field Tool Kits</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_15_cohort_group_photo.jpg" alt="49 Certified Graduates Group Photo at GSU Centre for Entrepreneurship Development Studies" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Closing Ceremony &bull; Cohort Photo</p>
+                <p class="text-sm font-semibold text-white mt-1">49 Certified Graduates at GSU Entrepreneurship Centre</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing Ceremony Dignitaries & Institutional Leadership -->
+          <div class="mt-12 pt-10 border-t border-obsidian-800">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <p class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">Closing Ceremony &amp; Award Presentation</p>
+                <h4 class="text-xl font-bold text-white mt-1">Distinguished Dignitaries &amp; Programme Leadership</h4>
+              </div>
+              <span class="text-xs font-mono text-slate-400">Gombe State University &bull; Nov 28, 2026</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_rasheed_dvc_gsu.jpg" alt="Dr. Rasheed — Deputy Vice-Chancellor, Gombe State University" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Rasheed</p>
+                  <p class="text-[11px] font-mono text-amber-400 mt-0.5">Deputy Vice-Chancellor (DVC), GSU</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_abubakar_sadiq_usman.jpg" alt="Dr. Abubakar Sadiq Usman — Director, Centre for Entrepreneurship Development Studies, GSU" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Abubakar Sadiq Usman</p>
+                  <p class="text-[11px] font-mono text-cyan-400 mt-0.5">Director, Centre for Entrepreneurship, GSU</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_ibrahim_kwami.jpg" alt="Dr. Ibrahim Kwami — Hybrid Care Foundation" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Ibrahim Kwami</p>
+                  <p class="text-[11px] font-mono text-emerald-400 mt-0.5">Hybrid Care Foundation</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_ali.jpg" alt="Dr. Ali — Distinguished Guest" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Ali</p>
+                  <p class="text-[11px] font-mono text-slate-300 mt-0.5">Distinguished Guest, Closing Ceremony</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-cyan-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_ceo_baytlogic.jpg" alt="Yahaya Sulaiman Abdullahi — CEO / Founder, BaytLogic Technologies" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Yahaya Sulaiman Abdullahi</p>
+                  <p class="text-[11px] font-mono text-cyan-400 mt-0.5">CEO / Founder, BaytLogic Technologies</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1695,6 +1867,26 @@ Please get back to me with a preliminary BOQ and consultation timeline.`;
     }
 
     renderPublicVideos('ALL');
+
+    function filterGombeGallery(category, evt) {
+      document.querySelectorAll('.gombe-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+        btn.classList.add('bg-obsidian-850', 'text-slate-300', 'border', 'border-obsidian-700');
+      });
+      const targetBtn = (evt && evt.target) ? evt.target.closest('.gombe-tab-btn') : null;
+      if (targetBtn) {
+        targetBtn.classList.remove('bg-obsidian-850', 'text-slate-300', 'border', 'border-obsidian-700');
+        targetBtn.classList.add('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+      }
+      document.querySelectorAll('#gombeGalleryGrid .gombe-card').forEach(card => {
+        const cardCat = card.getAttribute('data-gombe-cat');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
   </script>
 
 </body>
