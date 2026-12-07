@@ -642,18 +642,24 @@
             </div>
           </div>
 
-          <!-- Card 6: Server Racks -->
-          <div class="group relative overflow-hidden rounded-2xl shadow-clean hover:shadow-clean-lg cursor-pointer h-[420px] transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/new_projects/server_rack_cabling.jpeg" alt="Server Racks" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent opacity-95"></div>
+          <!-- Card 6: EOC Bauchi NGO Server Room & Rack Cabling (Interactive Case Study) -->
+          <div onclick="openProjectModal('eoc_bauchi')" class="group relative overflow-hidden rounded-2xl shadow-clean hover:shadow-clean-lg cursor-pointer h-[420px] transition-all duration-500 border-2 border-transparent hover:border-cyan-400/70" data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/projects/eoc_bauchi_01_rack_patch.jpg" alt="EOC Bauchi NGO Office Server Room & Structured Rack Cabling by BaytLogic Technologies" class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent opacity-95"></div>
+            <div class="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian-950/90 border border-cyan-400/60 text-neon text-[11px] font-mono font-bold uppercase tracking-wider shadow-neon-sm group-hover:bg-cyan-400 group-hover:text-obsidian-950 transition">
+              <i data-lucide="images" class="w-3.5 h-3.5"></i> Rack Gallery
+            </div>
             <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition duration-300">
               <div class="flex items-center gap-1.5 text-neon text-xs font-mono font-bold mb-2">
-                <i data-lucide="network" class="w-3.5 h-3.5"></i> Enterprise IT Backbone
+                <i data-lucide="network" class="w-3.5 h-3.5"></i> EOC Bauchi &bull; NGO Office Backbone
               </div>
-              <h3 class="text-lg font-bold text-white mb-2 leading-snug">Server Room & Rack Cabling</h3>
+              <h3 class="text-lg font-bold text-white mb-2 leading-snug">Server Room &amp; Rack Cabling (EOC Bauchi)</h3>
               <p class="text-slate-300 text-xs leading-relaxed">
-                Structured Cat6 network distribution, Gigabit PoE managed switch installation, patch panel termination, and thermal airflow management.
+                Structured Cat6 patch panel termination, Gigabit managed switch dressing, rackmount UPS integration, and clean cable management for an NGO office in Bauchi.
               </p>
+              <span class="inline-flex items-center gap-1 mt-3 text-[11px] font-mono font-bold text-cyan-300 group-hover:text-neon">
+                Click to inspect EOC Bauchi rack photos &rarr;
+              </span>
             </div>
           </div>
 
@@ -2296,6 +2302,28 @@ Please get back to me with a preliminary BOQ and consultation timeline.`;
         ],
         ctaPrompt: "Ready to secure your home or duplex with professional exterior CCTV?",
         waText: "Hello BaytLogic, I saw your Fadaman Mada Bauchi residential CCTV installation and would like a quote."
+      },
+      eoc_bauchi: {
+        location: "EOC Bauchi • NGO Office",
+        title: "Enterprise Server Room & Structured Rack Cabling",
+        subtitle: "42U Cabinet Dressing • Structured Cat6 Patch Panels • Managed Gigabit Switching • Rackmount UPS Power",
+        videoUrl: null,
+        videoPoster: "",
+        videoAspect: "",
+        specs: [
+          { label: "NGO Backbone", sub: "EOC Office, Bauchi", color: "text-neon" },
+          { label: "Patch Panels", sub: "Color-Coded Cat6", color: "text-amber-400" },
+          { label: "Rackmount UPS", sub: "Protected Uptime", color: "text-emerald-400" },
+          { label: "Clean Airflow", sub: "Structured Dressing", color: "text-cyan-300" }
+        ],
+        photos: [
+          { src: "assets/projects/eoc_bauchi_01_rack_patch.jpg", title: "Structured Patch Panel & Switch Dressing", desc: "BaytLogic engineer organizing color-coded Cat6 patch leads across the EOC Bauchi managed network switch and patch panels." },
+          { src: "assets/projects/eoc_bauchi_02_rack_ups.jpg", title: "Rackmount UPS & Server Cabinet Setup", desc: "Clean installation of enterprise backup UPS and core networking hardware inside the dedicated server room." },
+          { src: "assets/projects/eoc_bauchi_03_cable_routing.jpg", title: "Internal Cabinet Cable Routing", desc: "Neat internal routing and termination of backbone data cables for reliable, serviceable operations." },
+          { src: "assets/projects/eoc_bauchi_04_rack_power.jpg", title: "PDU Power Distribution & Final Testing", desc: "Power distribution unit integration and link verification across all active NGO office workstations." }
+        ],
+        ctaPrompt: "Need a clean, reliable server rack or office network backbone for your NGO or organization?",
+        waText: "Hello BaytLogic, I saw your EOC Bauchi NGO server room and rack cabling project and would like a quote."
       }
     };
 
