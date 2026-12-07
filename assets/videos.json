@@ -24,6 +24,22 @@
     "desc": "Live EZVIZ multi-zone smart home security walkthrough showing armed Kitchen, Living Room, Passage, and Solar-Powered Outdoor PTZ feeds on mobile."
   },
   {
+    "id": 10,
+    "name": "Fadaman Mada, Bauchi — Live EZVIZ Perimeter Handover",
+    "category": "CCTV & Security",
+    "url": "assets/videos/fadaman_mada_ezviz.mp4",
+    "poster": "assets/projects/fadaman_02_ezviz_live_feed.jpg",
+    "desc": "Crystal-clear exterior EZVIZ smart camera feed recorded during live smartphone handover at a modern duplex in Fadaman Mada, Bauchi."
+  },
+  {
+    "id": 11,
+    "name": "Minaret Int'l School — JSS2 Networking & LAN Tester Lab",
+    "category": "Kids Robotics & STEM",
+    "url": "assets/videos/minaret_jss2_networking.mp4",
+    "poster": "assets/training/minaret_01_lan_tester.jpg",
+    "desc": "JSS2 students at Minaret International School crimping Cat6 Ethernet cables and verifying live 1–8 LED continuity on a LAN cable tester."
+  },
+  {
     "id": 1,
     "name": "Kareem Shaheed — YuNu Technologies",
     "category": "Smart Home & CCTV",
