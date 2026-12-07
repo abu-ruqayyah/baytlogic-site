@@ -1,5 +1,13 @@
 [
   {
+    "id": 0,
+    "name": "Shopping Mall, GRA Bauchi — 360° Commercial CCTV",
+    "category": "CCTV & Security",
+    "url": "assets/videos/gra_mall_360_showcase.mp4",
+    "poster": "assets/projects/gra_mall_360_thumb.jpg",
+    "desc": "Live 8-channel IP NVR deployment at a commercial shopping mall in GRA Bauchi featuring overhead 360° fisheye aisle coverage, 4MP perimeter precision, and mobile remote viewing."
+  },
+  {
     "id": 1,
     "name": "Kareem Shaheed — YuNu Technologies",
     "category": "Smart Home & CCTV",
