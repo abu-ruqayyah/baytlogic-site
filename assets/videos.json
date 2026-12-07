@@ -8,6 +8,22 @@
     "desc": "Live 8-channel IP NVR deployment at a commercial shopping mall in GRA Bauchi featuring overhead 360° fisheye aisle coverage, 4MP perimeter precision, and mobile remote viewing."
   },
   {
+    "id": 8,
+    "name": "Gwarimpa, Abuja — 8-Channel PoE IP CCTV Commissioning",
+    "category": "CCTV & Security",
+    "url": "assets/videos/gwarimpa_8ch_cctv.mp4",
+    "poster": "assets/projects/gwarimpa_8ch_thumb.jpg",
+    "desc": "From Connection to Protection: BaytLogic engineers bringing an 8-channel PoE IP CCTV system live in Gwarimpa, Abuja with structured Cat6 terminations and 5G remote uplink."
+  },
+  {
+    "id": 9,
+    "name": "Doruwan Dillalai — EZVIZ Solar & Smart Home App Demo",
+    "category": "Smart Home & CCTV",
+    "url": "assets/videos/doruwan_dillalai_ezviz.mp4",
+    "poster": "assets/projects/doruwan_02_ezviz_live_feed.jpg",
+    "desc": "Live EZVIZ multi-zone smart home security walkthrough showing armed Kitchen, Living Room, Passage, and Solar-Powered Outdoor PTZ feeds on mobile."
+  },
+  {
     "id": 1,
     "name": "Kareem Shaheed — YuNu Technologies",
     "category": "Smart Home & CCTV",
