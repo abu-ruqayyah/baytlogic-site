@@ -1190,7 +1190,7 @@
 
         let mediaHtml = `
           <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-obsidian-700 bg-black flex items-center justify-center mb-4">
-            <video src="${v.url}" ${v.poster ? `poster="${v.poster}"` : ''} controls preload="metadata" playsinline class="w-full h-full object-contain"></video>
+            <video src="${v.url}" ${v.poster ? `poster="${v.poster}"` : ''} controls preload="none" playsinline class="w-full h-full object-contain"></video>
           </div>
         `;
 
