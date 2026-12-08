@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>BaytLogic Academy, STEM Bootcamps & NGO Sponsorship – BaytLogic Technologies</title>
+  <meta name="description" content="Hands-on Smart Home, IP CCTV, Networking, Kids Robotics STEM bootcamps, Gombe State University 49-graduate cohort, and NGO Youth Sponsorship programmes by BaytLogic Technologies." />
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Markdown Parser -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              DEFAULT: '#0B0F17',
+              950: '#06090E',
+              900: '#0B0F17',
+              850: '#101725',
+              800: '#161F30',
+              700: '#1E2A3E',
+              600: '#334155',
+            },
+            neon: {
+              DEFAULT: '#00F0FF',
+              glow: 'rgba(0, 240, 255, 0.4)',
+              cyan: '#06B6D4',
+              accent: '#22D3EE',
+              light: '#E0F7FA',
+            },
+            brand: {
+              dark: '#0B0F17',
+              primary: '#00F0FF',
+              secondary: '#0EA5E9',
+              accent: '#22D3EE',
+              muted: '#64748B',
+              surface: '#F8FAFC',
+            }
+          },
+          boxShadow: {
+            'neon-sm': '0 0 10px rgba(0, 240, 255, 0.25)',
+            'neon': '0 0 20px rgba(0, 240, 255, 0.35)',
+            'neon-lg': '0 0 35px rgba(0, 240, 255, 0.45)',
+            'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+            'clean': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 5px 15px -5px rgba(0, 0, 0, 0.03)',
+            'clean-lg': '0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.04)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #0B0F17; }
+    ::-webkit-scrollbar-thumb { background: #1E2A3E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00F0FF; }
+
+    /* Glassmorphism Styles */
+    .glass-obsidian {
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+    }
+
+    .glass-card-dark {
+      background: rgba(16, 23, 37, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card-dark:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+      box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.15);
+    }
+
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* Glow Elements */
+    .neon-text-glow {
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    }
+
+    .neon-border-glow {
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+
+    #networkCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Prose Blueprint */
+    .prose h1, .prose h2, .prose h3 { color: white; font-weight: 700; margin-top: 1.25em; margin-bottom: 0.5em; }
+    .prose h1 { font-size: 1.4em; color: #00F0FF; }
+    .prose h3 { font-size: 1.15em; color: #00F0FF; }
+    .prose strong { color: #00F0FF; font-weight: 600; }
+    .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1em; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.85em; }
+    .prose th { background-color: #161F30; color: #00F0FF; text-align: left; padding: 8px; border: 1px solid #1E2A3E; }
+    .prose td { border: 1px solid #1E2A3E; padding: 8px; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden selection:bg-cyan-500/20 selection:text-cyan-900">
+  <nav class="fixed top-0 w-full z-40 glass-obsidian text-white transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Brand Logo & Identity -->
+        <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer group">
+          <div class="relative flex items-center justify-center mr-3 p-1.5 rounded-xl bg-white/95 shadow-sm">
+            <img src="assets/baytlogic-icon-navy.png" alt="BaytLogic Technologies" class="relative h-9 w-auto transform group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-xl tracking-tight text-white font-mono">BAYTLOGIC</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse"></span>
+            </div>
+            <span class="text-[10px] text-cyan-400 tracking-[0.2em] uppercase font-semibold font-mono">TECHNOLOGIES</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex space-x-7 items-center">
+          <a href="index.html" class="text-slate-200 hover:text-neon transition text-sm font-medium">Home</a>
+          <a href="index.html#services" class="text-slate-200 hover:text-neon transition text-sm font-medium">Solutions</a>
+          <a href="projects.html" class="text-slate-200 hover:text-neon transition text-sm font-medium">Portfolio</a>
+          <a href="academy.html" class="text-neon font-bold transition text-sm">Academy</a>
+          <a href="#testimonies" class="text-slate-200 hover:text-neon transition text-sm font-medium flex items-center gap-1.5">
+            <i data-lucide="video" class="w-3.5 h-3.5 text-cyan-400"></i> Stories
+          </a>
+          <a href="#sponsorship" class="text-cyan-300 hover:text-neon transition text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-cyan-400"></i> Sponsorship
+          </a>
+          <a href="index.html#ai-planner" class="text-slate-200 hover:text-neon transition text-sm font-medium flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i> AI Architect
+          </a>
+        </div>
+
+        <!-- Right Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="verify.html" class="px-3 py-1.5 text-cyan-400 hover:text-neon text-xs font-mono font-bold transition flex items-center gap-1 border border-cyan-500/30 hover:border-cyan-400/60 rounded-lg bg-cyan-950/40">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verify
+          </a>
+          <a href="admin.html" class="px-3.5 py-1.5 bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 hover:text-white border border-obsidian-700 hover:border-cyan-500/40 text-xs font-mono font-medium rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-cyan-400"></i> Staff Portal
+          </a>
+          <a href="index.html#contact" class="relative group px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-obsidian-950 font-bold text-xs tracking-wide uppercase font-mono rounded-lg transition shadow-neon-sm hover:shadow-neon transform hover:-translate-y-0.5 flex items-center gap-1.5">
+            <span>Get a Quote</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="lg:hidden flex items-center">
+          <button onclick="toggleMenu()" class="p-2 text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+            <i data-lucide="menu" id="menu-icon" class="h-6 w-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-950/95 backdrop-blur-2xl border-t border-obsidian-800 absolute w-full shadow-2xl transition-all duration-300">
+      <div class="px-5 pt-4 pb-8 space-y-3">
+        <a href="index.html" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 hover:text-neon text-sm font-medium">Home</a>
+        <a href="index.html#divisions" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 hover:text-neon text-sm font-medium">Divisions &amp; Solutions</a>
+        <a href="projects.html" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 hover:text-neon text-sm font-medium">Portfolio &amp; Case Studies</a>
+        <a href="academy.html" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 hover:text-neon text-sm font-medium">Tech Academy &amp; Bootcamps</a>
+        <a href="#testimonies" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 hover:text-neon text-sm font-medium">Success Stories &amp; Videos</a>
+        <a href="#sponsorship" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-cyan-300 hover:bg-obsidian-850 text-sm font-semibold">Institutional Youth Sponsorship</a>
+        <a href="index.html#ai-planner" onclick="toggleMenu()" class="block px-3 py-2.5 rounded-lg text-white hover:bg-obsidian-850 text-sm font-medium">AI Security Architect</a>
+        
+        <div class="pt-4 border-t border-obsidian-800 flex flex-col gap-2.5">
+          <a href="verify.html" class="w-full py-2.5 px-4 bg-obsidian-850 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold rounded-lg text-center flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Verify Certificate ID
+          </a>
+          <a href="admin.html" class="w-full py-2.5 px-4 bg-obsidian-900 border border-obsidian-700 text-slate-300 font-mono text-xs font-bold rounded-lg text-center flex items-center justify-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4 text-cyan-400"></i> Staff Portal Login
+          </a>
+          <a href="index.html#contact" onclick="toggleMenu()" class="w-full py-3 px-4 bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian-950 font-bold font-mono text-sm uppercase rounded-lg text-center shadow-neon-sm">
+            Request Site Survey &amp; Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="relative bg-obsidian pt-32 pb-16 overflow-hidden border-b border-obsidian-800">
+    <div class="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none"></div>
+    <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full bg-purple-500/10 blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/40 bg-purple-950/60 text-purple-200 text-xs font-mono font-bold uppercase tracking-wider mb-5">
+        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-purple-400"></i> BaytLogic Academy &amp; Institutional Empowerment
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+        Practical Engineering Training &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-amber-300">Youth Sponsorship</span>
+      </h1>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        From secondary school networking labs and kids robotics to 49-graduate university cohorts backed by verifiable digital certificates and take-home starter tool kits.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#academy" class="px-5 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-obsidian-950 font-mono font-bold text-xs uppercase rounded-xl shadow-neon-sm transition">
+          Courses &amp; Workshops
+        </a>
+        <a href="#sponsorship" class="px-5 py-3 bg-obsidian-850 hover:bg-obsidian-800 text-amber-300 border border-amber-400/40 font-mono font-bold text-xs uppercase rounded-xl transition">
+          Gombe Cohort &amp; NGO Sponsorship
+        </a>
+        <a href="verify.html" class="px-5 py-3 bg-obsidian-850 hover:bg-obsidian-800 text-cyan-300 border border-cyan-500/40 font-mono font-bold text-xs uppercase rounded-xl transition inline-flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Verify Certificate
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="academy" class="py-24 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-100 rounded-full text-purple-800 text-xs font-mono font-bold tracking-wider uppercase mb-3">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-purple-600"></i> BaytLogic Academy & STEM
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Hands-On Engineering & Digital Literacy
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            From kindergarten robotics to Master's level embedded systems and certified commercial technician training, we build the technical human capital Nigeria needs.
+          </p>
+        </div>
+
+        <!-- 3 Feature Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-clean-lg transition group" data-aos="fade-up">
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition">
+              <i data-lucide="bot" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Kids Robotics & STEM</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+              Inspiring young innovators with microcontrollers, sensor circuitry, and obstacle-avoiding autonomous robot logic in a fun, practical format.
+            </p>
+            <span class="inline-flex items-center text-xs font-mono font-semibold text-purple-700">Ages 7 – 16 Years</span>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-clean-lg transition group" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-6 group-hover:bg-slate-900 group-hover:text-neon transition">
+              <i data-lucide="cctv" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">CCTV & Smart Home Class</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+              Comprehensive professional certification in IP CCTV subnetting, NVR setups, Tuya smart relays, and commercial field installation standards.
+            </p>
+            <span class="inline-flex items-center text-xs font-mono font-semibold text-cyan-700">Vocational & Graduate Level</span>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-clean-lg transition group" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
+              <i data-lucide="layout" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Enterprise School LMS</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+              Custom Learning Management Systems and school portals deployed for streamlined report cards, tuition tracking, and online assignments.
+            </p>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://minaret.sch.ng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-mono font-bold text-emerald-700 hover:underline">
+                Featured: minaret.sch.ng &rarr;
+              </a>
+              <a href="https://almunawwarah.sch.ng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-mono font-bold text-emerald-700 hover:underline">
+                Featured: almunawwarah.sch.ng &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Upcoming Courses Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Course 1 -->
+          <div class="bg-white rounded-3xl p-8 border-2 border-slate-200 hover:border-cyan-500 shadow-clean transition relative overflow-hidden group">
+            <div class="absolute top-0 right-0 bg-red-600 text-white text-[11px] font-mono font-bold px-4 py-1 rounded-bl-xl shadow-sm">
+              REGISTRATION OPEN
+            </div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 group-hover:bg-slate-900 group-hover:text-neon transition">
+                <i data-lucide="cctv" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-600">Professional Cohort</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">Fee: ₦50,000</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900 mt-0.5">Smart Home Automation & CCTV</h4>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Master the physical installation, IP configuration, remote networking, and smart relay wiring of modern security systems using genuine commercial hardware.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <a href="https://forms.gle/3o4bD2jJa5Tx9eCLA" target="_blank" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5">
+                <span>Register Online</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="verify.html" class="text-xs font-mono font-bold text-cyan-600 hover:text-cyan-700 transition flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verify Certificate ID
+              </a>
+            </div>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="bg-white rounded-3xl p-8 border-2 border-slate-200 hover:border-purple-500 shadow-clean transition relative overflow-hidden group">
+            <div class="absolute top-0 right-0 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-mono font-bold px-4 py-1 rounded-bl-xl shadow-sm">
+              NEXT COHORT
+            </div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition">
+                <i data-lucide="bot" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600">Young Innovators</span>
+                <h4 class="text-xl font-bold text-slate-900">Kids Robotics & STEM Bootcamp</h4>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+              Practical, fun electronics and logic programming camp introducing kids to sensors, robotic chassis construction, and obstacle-avoidance logic.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <a href="https://wa.me/2348032476476?text=Hello%20BaytLogic,%20I%20am%20interested%20in%20pre-registering%20my%20child%20for%20the%20Kids%20Robotics%20Bootcamp." target="_blank" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-mono font-bold transition flex items-center gap-1.5">
+                <span>Pre-Register on WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="text-xs font-mono text-slate-400">Includes Hardware Kit</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Partner Workshop Spotlight: One-Day Networking & CCTV Masterclass @ Nasscomsoft Embedded -->
+        <div class="mt-20 pt-16 border-t border-slate-200" data-aos="fade-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-200 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="network" class="w-3.5 h-3.5 text-cyan-600"></i> Partner Workshop &bull; Nasscomsoft Embedded
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                One-Day Hands-On Networking &amp; CCTV Class
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+                An intensive practical session delivered by BaytLogic Technologies at <strong class="text-slate-900">Nasscomsoft Embedded</strong> covering network topologies, Cat6 structured cabling, PoE switching, and live Hikvision &amp; EZVIZ camera setup.
+              </p>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs font-mono font-semibold text-slate-700">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-600"></i> Build Real Tech Skills
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/nasscomsoft_01_group_photo.jpg" alt="One-Day Networking & CCTV Class Cohort at Nasscomsoft Embedded" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-cyan-700 uppercase">Cohort Group Photo</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Participants with Hikvision &amp; EZVIZ Hardware</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/nasscomsoft_02_topology_lecture.jpg" alt="Network Topology & CCTV Architecture Lecture at Nasscomsoft" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-cyan-700 uppercase">Architecture &amp; Topology</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Star Topology, Switching &amp; IP CCTV Routing</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/nasscomsoft_03_cabling_demo.jpg" alt="Hands-On Cat6 Cabling & RJ45 Termination at Nasscomsoft" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-cyan-700 uppercase">Practical Termination</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Guided Cat6 Cabling &amp; Connector Crimping</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/nasscomsoft_04_hardware_lab.jpg" alt="Live Hardware Table Lab at Nasscomsoft Embedded" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-cyan-700 uppercase">Live Bench Lab</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Collaborative Hardware Testing &amp; Diagnostics</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- School STEM Spotlight: Minaret International School JSS2 Networking Class -->
+        <div class="mt-16 pt-16 border-t border-slate-200" data-aos="fade-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-100 text-purple-800 border border-purple-200 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-purple-600"></i> Secondary School STEM &bull; Minaret Int'l School
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                JSS2 Hands-On Networking &amp; Ethernet Cabling Lab
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 max-w-2xl">
+                Introducing junior secondary students at <strong class="text-slate-900">Minaret International School</strong> to real-world computer networking—stripping Cat6 cables, crimping RJ45 connectors, and verifying live signal continuity on LAN testers.
+              </p>
+            </div>
+            <a href="#testimonies" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl text-xs font-mono font-semibold text-purple-700 transition">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i> Watch JSS2 Lab Video &darr;
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/minaret_01_lan_tester.jpg" alt="Minaret JSS2 Student Verifying Cat6 Cable on LAN Tester" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-purple-700 uppercase">Signal Verification</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">JSS2 Student Testing Crimped Cat6 on LAN Tester</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/minaret_02_girls_crimping.jpg" alt="Female JSS2 Students Crimping RJ45 Ethernet Connectors" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-purple-700 uppercase">Girls in STEM</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Hands-On RJ45 Termination &amp; Crimping Practice</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/minaret_03_boys_crimping.jpg" alt="Male JSS2 Students Building Ethernet Patch Cables" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-purple-700 uppercase">Practical Engineering</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">EIA/TIA-568B Color Coding &amp; Wire Alignment</p>
+              </div>
+            </div>
+
+            <div class="group rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-clean hover:shadow-clean-lg transition">
+              <div class="aspect-[4/3] overflow-hidden bg-slate-900">
+                <img src="assets/training/minaret_04_class_practical.jpg" alt="Minaret JSS2 Classroom Networking Session" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-[11px] font-mono font-bold text-purple-700 uppercase">Classroom Workshop</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Collaborative Networking Lab for Junior Secondary</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="sponsorship" class="py-24 bg-obsidian text-white border-b border-obsidian-800 relative overflow-hidden">
+      
+      <!-- Ambient Glow -->
+      <div class="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full bg-cyan-500/5 blur-[150px] pointer-events-none"></div>
+      <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] rounded-full bg-blue-600/5 blur-[150px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <!-- Header -->
+        <div class="text-center max-w-4xl mx-auto mb-20" data-aos="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider mb-6">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-neon"></i> Institutional Youth Sponsorship
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight mb-6">
+            Invest in Practical Skills. Create Measurable Opportunity.
+          </h2>
+          <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10">
+            BaytLogic Technologies collaborates with NGOs, corporate foundations, and government initiatives to sponsor young Nigerians through structured, hands-on engineering programs that lead to tangible employment and startups.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="https://wa.me/2348032476476?text=Hello%20BaytLogic,%20we%20are%20an%20NGO/Institution%20interested%20in%20sponsoring%20youth%20technology%20training." target="_blank" class="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-obsidian-950 font-bold font-mono text-sm uppercase rounded-xl shadow-neon transition transform hover:-translate-y-0.5 flex items-center gap-2">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i> Sponsor a Training Cohort
+            </a>
+            <a href="NGO_Sponsorship_Proposal.md" target="_blank" class="px-8 py-4 bg-obsidian-850 hover:bg-obsidian-800 text-slate-200 border border-obsidian-700 hover:border-cyan-500/40 rounded-xl text-sm font-mono font-medium transition flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i> Read Sponsorship Proposal
+            </a>
+          </div>
+        </div>
+
+        <!-- 5-Step Model Pathway -->
+        <div class="mb-20" data-aos="fade-up">
+          <div class="text-center mb-12">
+            <h3 class="text-2xl font-bold text-white font-mono">The 5-Stage Impact Framework</h3>
+            <p class="text-sm text-slate-400 mt-1">From funding allocation to verifiable post-training employment</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            
+            <div class="bg-obsidian-850/80 p-6 rounded-2xl border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="w-9 h-9 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-mono font-bold text-sm mb-4">01</div>
+              <h4 class="text-base font-bold text-white mb-2">SPONSOR</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">NGO or donor designates trainees and cohort size with transparent cost tracking.</p>
+            </div>
+
+            <div class="bg-obsidian-850/80 p-6 rounded-2xl border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="w-9 h-9 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-mono font-bold text-sm mb-4">02</div>
+              <h4 class="text-base font-bold text-white mb-2">TRAIN</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Structured syllabus delivered by certified engineers with attendance logs.</p>
+            </div>
+
+            <div class="bg-obsidian-850/80 p-6 rounded-2xl border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="w-9 h-9 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-mono font-bold text-sm mb-4">03</div>
+              <h4 class="text-base font-bold text-white mb-2">PRACTICE</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Physical equipment wiring, crimping, IP routing, and real-site simulation.</p>
+            </div>
+
+            <div class="bg-obsidian-850/80 p-6 rounded-2xl border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="w-9 h-9 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-mono font-bold text-sm mb-4">04</div>
+              <h4 class="text-base font-bold text-white mb-2">CERTIFY</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Exams and practical assessments backed by online verifiable credential IDs.</p>
+            </div>
+
+            <div class="bg-obsidian-850/80 p-6 rounded-2xl border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="w-9 h-9 rounded-xl bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-mono font-bold text-sm mb-4">05</div>
+              <h4 class="text-base font-bold text-white mb-2">PROGRESS</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">Post-training alumni support, BaytLogic staff hiring, and tech entrepreneurship.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Documented Outcomes / Impact -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20" data-aos="fade-up">
+          
+          <div class="bg-obsidian-850/70 rounded-3xl p-8 border border-obsidian-700 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-950 text-cyan-400 border border-cyan-800 rounded-full text-xs font-mono font-bold mb-4">
+                Internal Employment Pipeline
+              </div>
+              <h4 class="text-2xl font-bold text-white mb-3">8 Cohort Graduates Hired as BaytLogic Technical Staff</h4>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Rather than sending graduates into the void, BaytLogic absorbs top performers directly into our commercial field engineering divisions. 8 alumni from Cohorts 1 &amp; 2 now earn sustainable income as active field technicians.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-obsidian-700 flex items-center justify-between text-xs text-slate-400 font-mono">
+              <span>Direct Commercial Recruitment</span>
+              <span class="text-cyan-400 font-bold">Cohorts 1 & 2 Verified</span>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-850/70 rounded-3xl p-8 border border-obsidian-700 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-950 text-purple-400 border border-purple-800 rounded-full text-xs font-mono font-bold mb-4">
+                Independent Tech Startup Launch
+              </div>
+              <h4 class="text-2xl font-bold text-white mb-3">Alumnus Kareem Shaheed Launches YuNu Technologies</h4>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Following his Smart Home & CCTV Masterclass at BaytLogic, Kareem Shaheed established <strong class="text-neon">YuNu Technologies</strong> in Kwara State, currently providing commercial security systems to homes and offices.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-obsidian-700 flex items-center justify-between">
+              <span class="text-xs text-slate-400 font-mono">Independent Enterprise</span>
+              <a href="#testimonies" class="px-4 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-mono font-bold transition flex items-center gap-1">
+                <i data-lucide="play" class="w-3 h-3"></i> Watch Video &darr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Gombe State University Cohort Showcase (Nov 2026) -->
+        <div class="mb-20" data-aos="fade-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/15 text-amber-300 border border-amber-400/40 rounded-full text-xs font-mono font-bold mb-3">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Gombe State University &bull; Nov 23–28, 2026
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Gombe Technical Empowerment Cohort (49 Certified Graduates)</h3>
+              <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+                Hands-on Smart Home Automation &amp; CCTV Installation training proudly sponsored by <strong class="text-amber-300">Hamjik Care Initiative</strong> in partnership with <strong class="text-slate-200">Hybrid Care Foundation</strong>, <strong class="text-slate-200">NextGen Vocational Hub</strong>, and <strong class="text-slate-200">Gombe State University</strong>.
+              </p>
+            </div>
+            <a href="verify.html" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-obsidian-950 font-mono font-bold text-xs uppercase tracking-wider rounded-xl shadow-neon-sm transition">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Verify Cohort Certificates &rarr;
+            </a>
+          </div>
+
+          <!-- Interactive Phase Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-7">
+            <button onclick="filterGombeGallery('all', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian-950 shadow-neon-sm transition">
+              All Highlights (15)
+            </button>
+            <button onclick="filterGombeGallery('lab', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              Days 1–2 &bull; CCTV &amp; Cabling
+            </button>
+            <button onclick="filterGombeGallery('smarthome', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              Day 3 &bull; Smart Home &amp; NVR
+            </button>
+            <button onclick="filterGombeGallery('graduation', event)" class="gombe-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-obsidian-850 text-slate-300 border border-obsidian-700 hover:border-amber-400/50 transition">
+              Closing Ceremony &bull; Certificates &amp; Starter Kits
+            </button>
+          </div>
+
+          <div id="gombeGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Day 1 & Day 2 -->
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_01_poe_switch_demo.jpg" alt="PoE Switch & IP CCTV Hardware Demonstration at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Day 1 &bull; Hardware Architecture</p>
+                <p class="text-sm font-semibold text-white mt-1">PoE Switch &amp; IP CCTV System Walkthrough</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/baytlogic_team.jpg" alt="BaytLogic Engineers Conducting Live CCTV Cabling Lab in Gombe" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Day 1 &bull; Live Engineering Demo</p>
+                <p class="text-sm font-semibold text-white mt-1">BaytLogic Team Guided Termination &amp; Diagnostics</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_03_interactive_lecture.jpg" alt="Interactive CCTV & Smart Home Classroom Session at GSU" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Day 1 &bull; Technical Session</p>
+                <p class="text-sm font-semibold text-white mt-1">Interactive Surveillance &amp; Smart Home Curriculum</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_04_lan_tester_practical.jpg" alt="Trainees Verifying EIA/TIA-568B Cat6 Cables with LAN Cable Tester" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Day 2 &bull; Practical Lab</p>
+                <p class="text-sm font-semibold text-white mt-1">EIA/TIA-568B Cat6 Verification on LAN Tester</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_05_female_inclusion_lab.jpg" alt="Inclusive Hands-On Technical Training at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Day 2 &bull; Inclusive Tech Skills</p>
+                <p class="text-sm font-semibold text-white mt-1">Hands-On Cat6 Preparation &amp; Peer Collaboration</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="lab" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_06_crimping_workshop.jpg" alt="Participant Crimping RJ45 Connectors During Practical Assessment" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Day 2 &bull; Field Mastery</p>
+                <p class="text-sm font-semibold text-white mt-1">RJ45 Crimping &amp; Structured Cabling Workshop</p>
+              </div>
+            </div>
+
+            <!-- Day 3 & Smart Home -->
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_07_smart_home_ptz_demo.jpg" alt="Smart Home Automation & Wi-Fi PTZ Camera Live Demonstration" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Day 3 &bull; Smart Home Automation</p>
+                <p class="text-sm font-semibold text-white mt-1">Smart Wi-Fi PTZ Camera &amp; IoT Device Integration</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-cyan-500/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_08_nvr_system_setup.jpg" alt="Commercial NVR Configuration & Live Monitoring Practical" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Day 3 &bull; Systems Deployment</p>
+                <p class="text-sm font-semibold text-white mt-1">Commercial NVR Setup &amp; Remote Viewing Configuration</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="smarthome" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_09_closing_high_table.jpg" alt="Dr. Rasheed DVC GSU, Dr. Abubakar Sadiq Usman, and Dr. Ali at the Closing Ceremony" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Closing Ceremony &bull; Keynote Address</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Rasheed (DVC, GSU) &amp; Institutional Dignitaries</p>
+              </div>
+            </div>
+
+            <!-- Graduation Ceremony, Certificates & Starter Tool Kits -->
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_10_dvc_certificate_award_1.jpg" alt="Dr. Rasheed DVC GSU Presenting Certificate of Completion to Graduate" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Graduation &bull; Certificate Award</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Rasheed (DVC, GSU) Presenting Official Certificates</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_11_dvc_certificate_award_2.jpg" alt="Female Graduate Receiving Official BaytLogic Certificate from Dr. Rasheed DVC GSU" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Graduation &bull; Women in Tech</p>
+                <p class="text-sm font-semibold text-white mt-1">Empowering Female Technicians with Verified Credentials</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_12_starter_kit_presentation.jpg" alt="Dr. Ibrahim Kwami of Hybrid Care Foundation Presenting Starter Tool Kit" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Empowerment &bull; Starter Tool Kits</p>
+                <p class="text-sm font-semibold text-white mt-1">Dr. Ibrahim Kwami (Hybrid Care) Awarding Starter Kit</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_13_starter_kit_pack.jpg" alt="Official Branded BaytLogic & Hamjik Care Technician Starter Tool Kit" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Take-Home Field Equipment</p>
+                <p class="text-sm font-semibold text-white mt-1">Branded CCTV &amp; Smart Home Technician Starter Kits</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_14_graduates_with_kits.jpg" alt="Graduates Displaying Certificates and Starter Tool Kits at Gombe State University" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Job-Ready Graduates</p>
+                <p class="text-sm font-semibold text-white mt-1">Certified Alumni Equipped with Field Tool Kits</p>
+              </div>
+            </div>
+
+            <div data-gombe-cat="graduation" class="gombe-card group relative rounded-2xl overflow-hidden bg-obsidian-850 border border-obsidian-700 hover:border-amber-400/50 transition">
+              <div class="aspect-[3/2] overflow-hidden">
+                <img src="assets/gombe_training/gombe_15_cohort_group_photo.jpg" alt="49 Certified Graduates Group Photo at GSU Centre for Entrepreneurship Development Studies" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-4">
+                <p class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Closing Ceremony &bull; Cohort Photo</p>
+                <p class="text-sm font-semibold text-white mt-1">49 Certified Graduates at GSU Entrepreneurship Centre</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing Ceremony Dignitaries & Institutional Leadership -->
+          <div class="mt-12 pt-10 border-t border-obsidian-800">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <p class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">Closing Ceremony &amp; Award Presentation</p>
+                <h4 class="text-xl font-bold text-white mt-1">Distinguished Dignitaries &amp; Programme Leadership</h4>
+              </div>
+              <span class="text-xs font-mono text-slate-400">Gombe State University &bull; Nov 28, 2026</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_rasheed_dvc_gsu.jpg" alt="Dr. Rasheed — Deputy Vice-Chancellor, Gombe State University" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Rasheed</p>
+                  <p class="text-[11px] font-mono text-amber-400 mt-0.5">Deputy Vice-Chancellor (DVC), GSU</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_abubakar_sadiq_usman.jpg" alt="Dr. Abubakar Sadiq Usman — Director, Centre for Entrepreneurship Development Studies, GSU" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Abubakar Sadiq Usman</p>
+                  <p class="text-[11px] font-mono text-cyan-400 mt-0.5">Director, Centre for Entrepreneurship, GSU</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_ibrahim_kwami.jpg" alt="Dr. Ibrahim Kwami — Hybrid Care Foundation" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Ibrahim Kwami</p>
+                  <p class="text-[11px] font-mono text-emerald-400 mt-0.5">Hybrid Care Foundation</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-amber-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_dr_ali.jpg" alt="Dr. Ali — Distinguished Guest" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Dr. Ali</p>
+                  <p class="text-[11px] font-mono text-slate-300 mt-0.5">Distinguished Guest, Closing Ceremony</p>
+                </div>
+              </div>
+
+              <div class="bg-obsidian-850/90 rounded-2xl overflow-hidden border border-obsidian-700 hover:border-cyan-400/50 transition group">
+                <div class="aspect-[3/4] overflow-hidden bg-obsidian-900">
+                  <img src="assets/gombe_training/dignitary_ceo_baytlogic.jpg" alt="Yahaya Sulaiman Abdullahi — CEO / Founder, BaytLogic Technologies" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+                </div>
+                <div class="p-3.5">
+                  <p class="text-sm font-bold text-white leading-snug">Yahaya Sulaiman Abdullahi</p>
+                  <p class="text-[11px] font-mono text-cyan-400 mt-0.5">CEO / Founder, BaytLogic Technologies</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transparent Sponsorship Pricing Calculator -->
+        <div class="bg-gradient-to-br from-obsidian-850 to-obsidian-900 rounded-3xl p-8 sm:p-12 border border-obsidian-700" data-aos="fade-up">
+          <div class="max-w-3xl mx-auto text-center mb-10">
+            <span class="text-cyan-400 text-xs font-mono uppercase tracking-widest font-bold">Budget Modeling</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Predictable Sponsorship Packages</h3>
+            <p class="text-sm text-slate-300 mt-2">Baseline training fee of ₦50,000 per trainee including comprehensive hardware access and verifiable certification.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <div class="bg-obsidian-900/90 p-6 rounded-2xl border border-obsidian-700 text-center">
+              <span class="text-xs font-mono text-slate-400 uppercase">10 Young People</span>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white my-2 font-mono">₦500,000</div>
+              <p class="text-xs text-slate-400">Neighborhood / Micro-cohort</p>
+            </div>
+
+            <div class="bg-obsidian-900/90 p-6 rounded-2xl border-2 border-cyan-500/80 text-center shadow-neon-sm relative">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-400 text-obsidian-950 text-[10px] font-mono font-bold px-3 py-0.5 rounded-full uppercase">
+                Most Popular
+              </div>
+              <span class="text-xs font-mono text-slate-400 uppercase">25 Young People</span>
+              <div class="text-2xl sm:text-3xl font-extrabold text-neon my-2 font-mono">₦1,250,000</div>
+              <p class="text-xs text-slate-400">Standard Institutional Cohort</p>
+            </div>
+
+            <div class="bg-obsidian-900/90 p-6 rounded-2xl border border-obsidian-700 text-center">
+              <span class="text-xs font-mono text-slate-400 uppercase">50 Young People</span>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white my-2 font-mono">₦2,500,000</div>
+              <p class="text-xs text-slate-400">State / Regional Initiative</p>
+            </div>
+
+          </div>
+
+          <div class="text-center">
+            <a href="https://wa.me/2348032476476?text=Hello%20BaytLogic,%20we%20would%20like%20to%20discuss%20an%20institutional%20sponsorship%20package." target="_blank" class="px-8 py-3.5 bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian-950 font-bold font-mono text-xs uppercase rounded-xl shadow-neon-sm hover:shadow-neon transition inline-flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> Discuss Custom Sponsorship Package
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="testimonies" class="py-24 bg-obsidian-950 text-white border-b border-obsidian-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-purple-300 text-xs font-mono font-bold uppercase mb-4">
+            <i data-lucide="video" class="w-3.5 h-3.5 text-purple-400"></i> Authentic Field Proof
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Trainee Showcases &amp; Success Stories
+          </h2>
+          <p class="mt-3 text-slate-400 text-base">
+            Watch real project presentations, hardware demonstrations, and venture milestones from our graduates.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" data-aos="fade-up">
+          <button onclick="filterPublicVideos('ALL', event)" class="vid-tab-btn active px-4 py-2 bg-gradient-to-r from-cyan-400 to-blue-500 text-obsidian-950 rounded-xl text-xs font-mono font-bold transition cursor-pointer shadow-neon-sm">All Showcases</button>
+          <button onclick="filterPublicVideos('Kids Robotics & STEM', event)" class="vid-tab-btn px-4 py-2 bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-obsidian-700 rounded-xl text-xs font-mono font-medium transition cursor-pointer">Kids Robotics &amp; STEM</button>
+          <button onclick="filterPublicVideos('Smart Home Automation', event)" class="vid-tab-btn px-4 py-2 bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-obsidian-700 rounded-xl text-xs font-mono font-medium transition cursor-pointer">Smart Home Automation</button>
+          <button onclick="filterPublicVideos('CCTV & Security', event)" class="vid-tab-btn px-4 py-2 bg-obsidian-850 hover:bg-obsidian-800 text-slate-300 border border-obsidian-700 rounded-xl text-xs font-mono font-medium transition cursor-pointer">CCTV &amp; Security</button>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="publicVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Dynamically populated -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       FOOTER (Modern Obsidian Finish)
+       ======================================================== -->
+  <footer class="bg-obsidian py-16 text-center text-slate-400 text-xs border-t border-obsidian-800">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center space-y-6">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="inline-block group">
+        <div class="p-2 bg-white/95 rounded-2xl shadow-sm inline-block">
+          <img src="assets/baytlogic-logo-navy.png" alt="BaytLogic Technologies" class="h-16 w-auto opacity-95 group-hover:opacity-100 transition" />
+        </div>
+      </a>
+      
+      <p class="text-xs text-slate-400 max-w-md tracking-wider font-mono">
+        WHERE INTELLIGENCE MEETS SECURITY
+      </p>
+
+      <!-- Multi-Page Navigation & Resources -->
+      <div class="flex flex-wrap justify-center gap-6 font-mono font-medium text-xs pt-2">
+        <a href="index.html" class="hover:text-neon transition text-slate-300">Home</a>
+        <a href="projects.html" class="hover:text-neon transition text-slate-300">Portfolio</a>
+        <a href="academy.html" class="hover:text-neon transition text-slate-300">Academy &amp; Sponsorship</a>
+        <a href="verify.html" class="hover:text-neon transition flex items-center gap-1.5 text-cyan-400">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Verify Certificate ID
+        </a>
+        <a href="NGO_Sponsorship_Proposal.md" target="_blank" class="hover:text-amber-400 transition flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i> NGO Proposal
+        </a>
+        <a href="admin.html" class="hover:text-white transition flex items-center gap-1.5 opacity-60 hover:opacity-100">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-cyan-400"></i> Staff Portal
+        </a>
+      </div>
+
+      <div class="text-[11px] font-mono text-slate-500 max-w-lg">
+        Bank: Stanbic IBTC &bull; Acc: 0072236937 &bull; BaytLogic Technologies
+      </div>
+
+      <p class="text-slate-600 text-[11px] font-mono">
+        &copy; 2026 BaytLogic Technologies. Engineered in Bauchi, Serving Nigeria Nationwide.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    AOS.init({ once: true, duration: 700 });
+
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Default Trainee Videos List (Local MP4 files)
+    const defaultPublicVideos = [
+      {
+        id: 0,
+        name: "Shopping Mall, GRA Bauchi — 360° Commercial CCTV",
+        category: "CCTV & Security",
+        url: "assets/videos/gra_mall_360_showcase.mp4",
+        poster: "assets/projects/gra_mall_360_thumb.jpg",
+        desc: "Live 8-channel IP NVR deployment at a commercial shopping mall in GRA Bauchi featuring overhead 360° fisheye aisle coverage, 4MP perimeter precision, and mobile remote viewing."
+      },
+      {
+        id: 8,
+        name: "Gwarimpa, Abuja — 8-Channel PoE IP CCTV Commissioning",
+        category: "CCTV & Security",
+        url: "assets/videos/gwarimpa_8ch_cctv.mp4",
+        poster: "assets/projects/gwarimpa_8ch_thumb.jpg",
+        desc: "From Connection to Protection: BaytLogic engineers bringing an 8-channel PoE IP CCTV system live in Gwarimpa, Abuja with structured Cat6 terminations and 5G remote uplink."
+      },
+      {
+        id: 9,
+        name: "Doruwan Dillalai — EZVIZ Solar & Smart Home App Demo",
+        category: "Smart Home & CCTV",
+        url: "assets/videos/doruwan_dillalai_ezviz.mp4",
+        poster: "assets/projects/doruwan_02_ezviz_live_feed.jpg",
+        desc: "Live EZVIZ multi-zone smart home security walkthrough showing armed Kitchen, Living Room, Passage, and Solar-Powered Outdoor PTZ feeds on mobile."
+      },
+      {
+        id: 10,
+        name: "Fadaman Mada, Bauchi — Live EZVIZ Perimeter Handover",
+        category: "CCTV & Security",
+        url: "assets/videos/fadaman_mada_ezviz.mp4",
+        poster: "assets/projects/fadaman_02_ezviz_live_feed.jpg",
+        desc: "Crystal-clear exterior EZVIZ smart camera feed recorded during live smartphone handover at a modern duplex in Fadaman Mada, Bauchi."
+      },
+      {
+        id: 11,
+        name: "Minaret Int'l School — JSS2 Networking & LAN Tester Lab",
+        category: "Kids Robotics & STEM",
+        url: "assets/videos/minaret_jss2_networking.mp4",
+        poster: "assets/training/minaret_01_lan_tester.jpg",
+        desc: "JSS2 students at Minaret International School crimping Cat6 Ethernet cables and verifying live 1–8 LED continuity on a LAN cable tester."
+      },
+      {
+        id: 1,
+        name: "Kareem Shaheed — YuNu Technologies",
+        category: "Smart Home & CCTV",
+        url: "assets/videos/kareem.mp4",
+        desc: "Kareem Shaheed demonstrating live CCTV installation and Smart Home automation deployed by his startup, YuNu Technologies in Kwara State."
+      },
+      {
+        id: 2,
+        name: "Abdullahi Yusuf Umar",
+        category: "Smart Home & CCTV",
+        url: "assets/videos/abdullahi_yusuf.mp4",
+        desc: "Abdullahi Yusuf presenting his live automated Tuya Zigbee Relay and IP CCTV integration project during the Masterclass."
+      },
+      {
+        id: 3,
+        name: "Fasilat Olopade Olawunmi",
+        category: "Smart Home Automation",
+        url: "assets/videos/fasilat.mp4",
+        desc: "Fasilat demonstrating Smart Home automation controls, Tuya smart relays, and remote mobile surveillance during the BaytLogic training."
+      },
+      {
+        id: 4,
+        name: "Abdullahi Rabi'u Muhammad",
+        category: "Kids Robotics & STEM",
+        url: "assets/videos/abdullahi_rabiu.mp4",
+        desc: "Abdullahi Rabi'u demonstrating his autonomous obstacle-avoiding mobile robot project during the Young Innovators Robotics Bootcamp."
+      },
+      {
+        id: 5,
+        name: "Na'ima Muhammad Ishaq",
+        category: "Kids Robotics & STEM",
+        url: "assets/videos/naima.mp4",
+        desc: "Na'ima demonstrating her interactive smart sensors and motor control robotics project at BaytLogic Young Innovators Bootcamp."
+      },
+      {
+        id: 6,
+        name: "Saeed Haruna Saeed",
+        category: "Kids Robotics & STEM",
+        url: "assets/videos/saeed.mp4",
+        desc: "Saeed demonstrating his autonomous mobile robot circuitry and embedded logic programming during the Young Innovators Robotics Bootcamp."
+      },
+      {
+        id: 7,
+        name: "Muhammad Bello Abubakar",
+        category: "Kids Robotics & STEM",
+        url: "assets/videos/muhammad_bello.mp4",
+        desc: "Muhammad Bello showcasing his smart sensor robotics build and motor steering automation project at BaytLogic Academy."
+      }
+    ];
+
+    window.publicVideos = defaultPublicVideos;
+
+    function renderPublicVideos(categoryFilter = 'ALL') {
+      const grid = document.getElementById('publicVideosGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const list = (window.publicVideos && window.publicVideos.length > 0) ? window.publicVideos : defaultPublicVideos;
+      const vids = list.filter(v => {
+        if (categoryFilter === 'ALL') return true;
+        if (v.category === categoryFilter) return true;
+        if (categoryFilter === 'CCTV & Security' && (v.category.includes('CCTV') || v.category.includes('Security'))) return true;
+        if (categoryFilter === 'Smart Home Automation' && (v.category.includes('Smart Home') || v.category.includes('Automation'))) return true;
+        if (categoryFilter === 'Kids Robotics & STEM' && (v.category.includes('Robotics') || v.category.includes('STEM'))) return true;
+        return false;
+      });
+
+      vids.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'bg-obsidian-850 border border-obsidian-700 rounded-3xl overflow-hidden shadow-lg p-5 flex flex-col justify-between hover:border-cyan-500/50 transition group';
+
+        let mediaHtml = `
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-obsidian-700 bg-black flex items-center justify-center mb-4">
+            <video src="${v.url}" ${v.poster ? `poster="${v.poster}"` : ''} controls preload="metadata" playsinline class="w-full h-full object-contain"></video>
+          </div>
+        `;
+
+        card.innerHTML = `
+          <div>
+            <div class="relative">
+              ${mediaHtml}
+              <span class="absolute top-2 left-2 text-[10px] bg-obsidian-950/90 text-neon border border-cyan-800/80 px-2.5 py-0.5 rounded-full font-mono font-bold uppercase z-10">${v.category}</span>
+            </div>
+            <div class="space-y-1.5">
+              <h5 class="text-base font-bold text-white group-hover:text-cyan-300 transition">${v.name}</h5>
+              <p class="text-xs text-slate-300 leading-relaxed font-normal">${v.desc}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterPublicVideos(category, evt) {
+      document.querySelectorAll('.vid-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+        btn.classList.add('bg-obsidian-850', 'text-slate-300');
+      });
+      const targetBtn = (evt && evt.target) ? evt.target.closest('.vid-tab-btn') : null;
+      if (targetBtn) {
+        targetBtn.classList.remove('bg-obsidian-850', 'text-slate-300');
+        targetBtn.classList.add('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+      }
+      renderPublicVideos(category);
+    }
+
+    renderPublicVideos('ALL');
+
+    function filterGombeGallery(category, evt) {
+      document.querySelectorAll('.gombe-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+        btn.classList.add('bg-obsidian-850', 'text-slate-300', 'border', 'border-obsidian-700');
+      });
+      const targetBtn = (evt && evt.target) ? evt.target.closest('.gombe-tab-btn') : null;
+      if (targetBtn) {
+        targetBtn.classList.remove('bg-obsidian-850', 'text-slate-300', 'border', 'border-obsidian-700');
+        targetBtn.classList.add('bg-gradient-to-r', 'from-cyan-400', 'to-blue-500', 'text-obsidian-950', 'shadow-neon-sm');
+      }
+      document.querySelectorAll('#gombeGalleryGrid .gombe-card').forEach(card => {
+        const cardCat = card.getAttribute('data-gombe-cat');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+  </script>
+</body>
+</html>
