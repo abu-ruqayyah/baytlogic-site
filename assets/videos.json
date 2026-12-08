@@ -40,6 +40,14 @@
     "desc": "JSS2 students at Minaret International School crimping Cat6 Ethernet cables and verifying live 1–8 LED continuity on a LAN cable tester."
   },
   {
+    "id": 12,
+    "name": "Minaret Int'l School — Senior Hardware & Networking Lab",
+    "category": "Kids Robotics & STEM",
+    "url": "assets/videos/minaret_senior_networking.mp4",
+    "poster": "assets/training/minaret_senior_01_hardware_motherboard.jpg",
+    "desc": "Senior secondary students at Minaret International School practicing laptop motherboard diagnostics and guided RJ45 Ethernet cable termination."
+  },
+  {
     "id": 1,
     "name": "Kareem Shaheed — YuNu Technologies",
     "category": "Smart Home & CCTV",
